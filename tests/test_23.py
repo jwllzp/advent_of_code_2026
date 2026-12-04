@@ -1,6 +1,4 @@
-import importlib
-
-day = importlib.import_module("days.23")
+from days import d23 as day
 
 EXAMPLE = """\
 """
