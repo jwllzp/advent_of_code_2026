@@ -30,4 +30,4 @@ def test_part1():
 
 
 def test_part2():
-    assert day.part2(EXAMPLE) == 0  # TODO: example answer
+    assert day.part2(EXAMPLE) == 193050  # TODO: example answer
