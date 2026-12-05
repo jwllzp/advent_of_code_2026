@@ -57,7 +57,26 @@ def part1(text: str) -> int:
 
 
 def part2(text: str) -> int:
-    raise NotImplementedError
+    points = parse(text)
+    occupied = {(p.x, p.y) for p in points}
+
+    total_squares = 0
+    for p1, p2 in combinations(points, 2):
+        if p1.x == p2.x:
+            lo, hi = sorted((p1.y, p2.y))
+            l = hi - lo
+            d_total_squares = (p1.x + l, lo) in occupied and (p1.x + l, hi) in occupied
+        else:
+            p_left, p_right = sorted((p1, p2), key=lambda p: p.x)
+            dx = p_right.x - p_left.x
+            dy = p_right.y - p_left.y
+            p3 = Point(p_left.x+dy, p_left.y-dx)
+            p4 = Point(p_right.x+dy, p_right.y-dx)
+            d_total_squares = dy > 0 and p3 in points and p4 in points
+
+        total_squares += d_total_squares
+
+    return total_squares
 
 
 if __name__ == "__main__":
