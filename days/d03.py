@@ -3,7 +3,6 @@
 from itertools import combinations
 from dataclasses import dataclass
 from days.runner import run
-from tqdm import tqdm
 
 @dataclass
 class Point:
