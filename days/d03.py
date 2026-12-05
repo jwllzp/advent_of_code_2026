@@ -1,14 +1,59 @@
 # https://adventofcode.com/2026/day/3
 
+from itertools import combinations
+from dataclasses import dataclass
 from days.runner import run
+from tqdm import tqdm
 
+@dataclass
+class Point:
+    x: int
+    y: int
 
-def parse(text: str):
-    raise NotImplementedError
+def parse(text: str) -> list[Point]:
+    lines = text.strip().split("\n")
+    max_y = len(lines) - 1
+    forest = []
+    for i, line in enumerate(lines):
+        y = max_y - i
+        for x, char in enumerate(line):
+            if char == "#":
+                forest.append(Point(x, y))
+
+    return forest
+
+def sort_points(points: list[Point]) -> list[Point]:
+    return sorted(points, key=lambda p: (p.x, p.y))
+
+def is_square(sorted_points: list[Point]) -> bool:
+    p1, p2, p3, p4 = sorted_points
+    if p1.x != p2.x:
+        return False
+    
+    l = p2.y - p1.y
+    if Point(p1.x+l, p1.y) != p3:
+        return False
+
+    if Point(p3.x, p3.y+l) != p4:
+        return False
+
+    return True
 
 
 def part1(text: str) -> int:
-    raise NotImplementedError
+    points = parse(text)
+    occupied = {(p.x, p.y) for p in points}
+
+    total_squares = 0
+    for p1, p2 in combinations(points, 2):
+        if p1.x != p2.x:
+            continue
+        lo, hi = sorted((p1.y, p2.y))
+        l = hi - lo
+        if (p1.x + l, lo) in occupied and (p1.x + l, hi) in occupied:
+            total_squares += 1
+
+    return total_squares
 
 
 def part2(text: str) -> int:
