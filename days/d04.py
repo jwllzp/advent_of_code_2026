@@ -1,6 +1,6 @@
 # https://adventofcode.com/2026/day/4
-
-from multiprocessing.sharedctypes import Value
+from enum import unique
+import re
 
 from days.runner import run
 from itertools import cycle, combinations_with_replacement, permutations
@@ -17,29 +17,37 @@ def is_valid_program(program: str, code: str) -> bool:
             return False
     return True
 
-def unique_permutations(program, n):
-    cache = set()
-    for perm in permutations(program, n):
-        if perm not in cache:
-            yield "".join(perm)
-        cache.add(perm)
+def program_permutations(patterns, n, max_len):
+    seen = set()
+    for comb in combinations_with_replacement(patterns, n):
+        for perm in permutations(comb):
+            if (perm := "".join(perm)) in seen or len(perm) > max_len:
+                continue
+            yield perm
+            seen.add(perm)
 
 def get_shortest_sequence_length(code: str) -> int:
     if all(i == "?" for i in code):
         return 1
 
-    unique_characters = set(i for i in code if i != "?")
-    least_command_size = len(unique_characters) 
+    unique_patterns = list(set(i for i in  re.split(r"\?+", code) if i))
+    total_unique_patterns = len(unique_patterns)
 
-    for i in range(0, len(code) - least_command_size+1):
-        programs = [
-            "".join(j) 
-            for j in combinations_with_replacement(unique_characters, least_command_size+i)
-        if all(i in j for i in unique_characters)]
-        for program in programs:
-            for program_perm in unique_permutations(program, least_command_size+i):
-                if is_valid_program(program_perm, code):
-                    return least_command_size + i
+    for i in range(total_unique_patterns - 1, len(code)+1):
+        # print("\n")
+        # print(20*"-")
+        # print("i", i)
+        # print(unique_patterns)
+        for program in program_permutations(unique_patterns, i, len(code)):
+            # print("\t", program)
+            if is_valid_program(program, code):
+                # print("code", code)
+                # print("valid program", program)
+                # print("==============")
+                return len(program)
+        unique_patterns += unique_patterns
+        # breakpoint()
+
 
     raise ValueError(f"No combination found: {code}")
 
@@ -48,6 +56,7 @@ def part1(text: str) -> int:
     return sum(get_shortest_sequence_length(code) for code in codes)
 
 def part2(text: str) -> int:
+    raise NotImplementedError
     codes = parse(text)
     code = "".join(codes)
     return get_shortest_sequence_length(code)
