@@ -29,8 +29,8 @@ def get_shortest_sequence_length(code: str) -> int:
             "".join(j) 
             for j in combinations_with_replacement(unique_characters, least_command_size+i)
         if all(i in j for i in unique_characters)]
-        for programs in programs:
-            for program_perm in set(permutations(code, least_command_size+i)):
+        for program in programs:
+            for program_perm in set(permutations(program, least_command_size+i)):
                 program_perm = "".join(program_perm)
                 if is_valid_program(program_perm, code):
                     return least_command_size + i
@@ -42,7 +42,9 @@ def part1(text: str) -> int:
     return sum(get_shortest_sequence_length(code) for code in codes)
 
 def part2(text: str) -> int:
-    raise NotImplementedError
+    codes = parse(text)
+    code = "".join(codes)
+    return get_shortest_sequence_length(code)
 
 
 if __name__ == "__main__":
