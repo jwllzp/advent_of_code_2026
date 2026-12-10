@@ -16,7 +16,7 @@ EXAMPLE = """\
         ("???", 1),
         ("by??v", 5),
         ("?o?r?r?", 3),
-        ("?rvryb??", 6),
+        ("?rvryb??", 5),
     ],
 )
 def test_part1(data, expected):

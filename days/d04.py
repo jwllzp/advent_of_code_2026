@@ -29,34 +29,25 @@ def program_permutations(patterns, n, max_len):
 def get_shortest_sequence_length(code: str) -> int:
     if all(i == "?" for i in code):
         return 1
+    known = [(idx, char) for idx, char in enumerate(code) if char != "?"]
+    for period in range(1, len(code) + 1):
+        seen = {}
+        for idx, char in known:
+            k = idx % period
+            if k not in seen:
+                seen[k] = char
+                continue
 
-    unique_patterns = list(set(i for i in  re.split(r"\?+", code) if i))
-    total_unique_patterns = len(unique_patterns)
-
-    for i in range(total_unique_patterns - 1, len(code)+1):
-        # print("\n")
-        # print(20*"-")
-        # print("i", i)
-        # print(unique_patterns)
-        for program in program_permutations(unique_patterns, i, len(code)):
-            # print("\t", program)
-            if is_valid_program(program, code):
-                # print("code", code)
-                # print("valid program", program)
-                # print("==============")
-                return len(program)
-        unique_patterns += unique_patterns
-        # breakpoint()
-
-
-    raise ValueError(f"No combination found: {code}")
+            if char != seen[k]:
+                break
+        else:
+            return period
 
 def part1(text: str) -> int:
     codes = parse(text)
     return sum(get_shortest_sequence_length(code) for code in codes)
 
 def part2(text: str) -> int:
-    raise NotImplementedError
     codes = parse(text)
     code = "".join(codes)
     return get_shortest_sequence_length(code)
