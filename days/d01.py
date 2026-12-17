@@ -5,13 +5,16 @@ from math import prod
 from days.runner import run
 
 
-
-def parse(text: str):
+def parse(
+    text: str,
+):
     lines = text.strip().split("\n")
     return [int(l) for l in lines]
 
 
-def part1(text: str) -> int:
+def part1(
+    text: str,
+) -> int:
     parsed = parse(text)
     counter = Counter(parsed)
     top3 = [i[0] for i in counter.most_common()[:3]]
@@ -19,7 +22,9 @@ def part1(text: str) -> int:
     return prod(top3)
 
 
-def part2(text: str) -> int:
+def part2(
+    text: str,
+) -> int:
     parsed = parse(text)
     counter = Counter(parsed)
     least3 = [i[0] for i in counter.most_common()[-3:]]

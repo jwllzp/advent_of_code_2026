@@ -4,12 +4,16 @@ from itertools import combinations
 from dataclasses import dataclass
 from days.runner import run
 
+
 @dataclass
 class Point:
     x: int
     y: int
 
-def parse(text: str) -> list[Point]:
+
+def parse(
+    text: str,
+) -> list[Point]:
     lines = text.strip().split("\n")
     max_y = len(lines) - 1
     forest = []
@@ -21,25 +25,33 @@ def parse(text: str) -> list[Point]:
 
     return forest
 
-def sort_points(points: list[Point]) -> list[Point]:
+
+def sort_points(
+    points: list[Point],
+) -> list[Point]:
     return sorted(points, key=lambda p: (p.x, p.y))
 
-def is_square(sorted_points: list[Point]) -> bool:
+
+def is_square(
+    sorted_points: list[Point],
+) -> bool:
     p1, p2, p3, p4 = sorted_points
     if p1.x != p2.x:
         return False
-    
+
     l = p2.y - p1.y
-    if Point(p1.x+l, p1.y) != p3:
+    if Point(p1.x + l, p1.y) != p3:
         return False
 
-    if Point(p3.x, p3.y+l) != p4:
+    if Point(p3.x, p3.y + l) != p4:
         return False
 
     return True
 
 
-def part1(text: str) -> int:
+def part1(
+    text: str,
+) -> int:
     points = parse(text)
     occupied = {(p.x, p.y) for p in points}
 
@@ -55,7 +67,9 @@ def part1(text: str) -> int:
     return total_squares
 
 
-def part2(text: str) -> int:
+def part2(
+    text: str,
+) -> int:
     points = parse(text)
     occupied = {(p.x, p.y) for p in points}
 
@@ -69,8 +83,8 @@ def part2(text: str) -> int:
             p_left, p_right = sorted((p1, p2), key=lambda p: p.x)
             dx = p_right.x - p_left.x
             dy = p_right.y - p_left.y
-            p3 = Point(p_left.x+dy, p_left.y-dx)
-            p4 = Point(p_right.x+dy, p_right.y-dx)
+            p3 = Point(p_left.x + dy, p_left.y - dx)
+            p4 = Point(p_right.x + dy, p_right.y - dx)
             d_total_squares = dy > 0 and p3 in points and p4 in points
 
         total_squares += d_total_squares

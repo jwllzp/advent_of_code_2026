@@ -6,10 +6,16 @@ from days.runner import run
 from itertools import cycle, combinations_with_replacement, permutations
 
 
-def parse(text: str) -> list[str]:
+def parse(
+    text: str,
+) -> list[str]:
     return text.strip().split("\n")
 
-def is_valid_program(program: str, code: str) -> bool:
+
+def is_valid_program(
+    program: str,
+    code: str,
+) -> bool:
     for char1, char2 in zip(cycle(program), code):
         if char2 == "?":
             continue
@@ -17,7 +23,12 @@ def is_valid_program(program: str, code: str) -> bool:
             return False
     return True
 
-def program_permutations(patterns, n, max_len):
+
+def program_permutations(
+    patterns,
+    n,
+    max_len,
+):
     seen = set()
     for comb in combinations_with_replacement(patterns, n):
         for perm in permutations(comb):
@@ -26,7 +37,10 @@ def program_permutations(patterns, n, max_len):
             yield perm
             seen.add(perm)
 
-def get_shortest_sequence_length(code: str) -> int:
+
+def get_shortest_sequence_length(
+    code: str,
+) -> int:
     if all(i == "?" for i in code):
         return 1
     known = [(idx, char) for idx, char in enumerate(code) if char != "?"]
@@ -43,11 +57,17 @@ def get_shortest_sequence_length(code: str) -> int:
         else:
             return period
 
-def part1(text: str) -> int:
+
+def part1(
+    text: str,
+) -> int:
     codes = parse(text)
     return sum(get_shortest_sequence_length(code) for code in codes)
 
-def part2(text: str) -> int:
+
+def part2(
+    text: str,
+) -> int:
     codes = parse(text)
     code = "".join(codes)
     return get_shortest_sequence_length(code)

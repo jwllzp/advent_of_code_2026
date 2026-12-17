@@ -6,7 +6,7 @@ EXAMPLE = """\
 
 def test_part1_one_square():
     n = 1
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #...#
 .....
 .....
@@ -15,7 +15,7 @@ def test_part1_one_square():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 .#..#
 .....
 .....
@@ -24,7 +24,7 @@ def test_part1_one_square():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #.###
 .##.#
 ##.##
@@ -33,7 +33,7 @@ def test_part1_one_square():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 .....
 .....
 .##..
@@ -41,10 +41,11 @@ def test_part1_one_square():
 .....
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
+
 
 def test_part1_two_squares():
     n = 2
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #..#
 .##.
 .##.
@@ -52,7 +53,7 @@ def test_part1_two_squares():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #...#
 .....
 ..#.#
@@ -61,7 +62,7 @@ def test_part1_two_squares():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #...#..
 .......
 ..#...#
@@ -72,7 +73,7 @@ def test_part1_two_squares():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 .##..
 .##.#
 .....
@@ -81,9 +82,10 @@ def test_part1_two_squares():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
+
 def test_part1_five_squares():
     n = 5
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #.#.#
 .....
 #.#.#
@@ -92,9 +94,10 @@ def test_part1_five_squares():
 """
     assert day.part1(EXAMPLE) == n  # TODO: example answer
 
+
 def test_part2_one_square():
     n = 1
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #...#
 .....
 .....
@@ -103,7 +106,7 @@ def test_part2_one_square():
     """
     assert day.part2(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 .#...
 ....#
 .....
@@ -112,7 +115,7 @@ def test_part2_one_square():
     """
     assert day.part2(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 ....#..
 .......
 #......
@@ -123,9 +126,10 @@ def test_part2_one_square():
     """
     assert day.part2(EXAMPLE) == n  # TODO: example answer
 
+
 def test_part2_six_squares():
     n = 6
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #..#..#
 .......
 .......
@@ -136,7 +140,7 @@ def test_part2_six_squares():
     """
     assert day.part2(EXAMPLE) == n  # TODO: example answer
 
-    EXAMPLE ="""\
+    EXAMPLE = """\
 ..#....
 ....#..
 .#....#
@@ -147,9 +151,10 @@ def test_part2_six_squares():
     """
     assert day.part2(EXAMPLE) == n  # TODO: example answer
 
+
 def test_part2_five_squares():
     n = 5
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #.###
 .##.#
 ##.##
@@ -158,9 +163,10 @@ def test_part2_five_squares():
     """
     assert day.part2(EXAMPLE) == n  # TODO: example answer
 
+
 def test_part2_196_squares():
     n = 196
-    EXAMPLE ="""\
+    EXAMPLE = """\
 #######
 #######
 #######

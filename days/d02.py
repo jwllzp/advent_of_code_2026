@@ -5,11 +5,15 @@ from days.runner import run
 from itertools import cycle
 
 
-def parse(text: str):
+def parse(
+    text: str,
+):
     return text.strip()
 
 
-def part1(text: str) -> int:
+def part1(
+    text: str,
+) -> int:
     program = parse(text)
     path = cycle("oygbvr")
     distance = 0
@@ -20,26 +24,31 @@ def part1(text: str) -> int:
 
     return distance
 
-def compute_max_distances(path: str) -> dict[str, list[tuple[str, int]]]:
+
+def compute_max_distances(
+    path: str,
+) -> dict[str, list[tuple[str, int]]]:
     max_distances = {i: [] for i in path}
     total_distance = len(path)
     for i in range(total_distance):
         key = path[i]
-        path_ahead = path[:i+1][::-1] + path[i+1::][::-1]
+        path_ahead = path[: i + 1][::-1] + path[i + 1 : :][::-1]
         distance = total_distance
         for c in path_ahead:
             max_distances[key].append((c, distance))
-            distance -=1
+            distance -= 1
 
     return max_distances
-    
 
-def part2(text: str) -> int:
+
+def part2(
+    text: str,
+) -> int:
     program = parse(text)
     lights = "roygbv"
     max_distances = compute_max_distances(lights)
     available_colors = Counter(program)
-     
+
     current_color = "r"
     max_program = []
     total_distance = 0
@@ -56,8 +65,9 @@ def part2(text: str) -> int:
                     available_colors.pop(current_color)
 
                 break
-    
+
     return total_distance
+
 
 if __name__ == "__main__":
     run(__file__, part1, part2)
