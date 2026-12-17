@@ -1,6 +1,4 @@
 # https://adventofcode.com/2026/day/4
-import re
-from enum import unique
 from itertools import combinations_with_replacement, cycle, permutations
 
 from days.runner import run

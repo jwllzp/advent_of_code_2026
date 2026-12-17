@@ -7,8 +7,8 @@ repos:
         language: system
         types: [python]
       - id: ruff-sort-imports
-        name: ruff sort imports
-        entry: uv run ruff check --select I --fix
+        name: ruff sort imports + remove unused
+        entry: uv run ruff check --select I,F401 --fix
         language: system
         types: [python]
       - id: ruff-format
