@@ -1,7 +1,8 @@
 # https://adventofcode.com/2026/day/3
 
-from itertools import combinations
 from dataclasses import dataclass
+from itertools import combinations
+
 from days.runner import run
 
 

@@ -6,6 +6,11 @@ repos:
         entry: uv run python scripts/explode_params.py
         language: system
         types: [python]
+      - id: ruff-sort-imports
+        name: ruff sort imports
+        entry: uv run ruff check --select I --fix
+        language: system
+        types: [python]
       - id: ruff-format
         name: ruff format
         entry: uv run ruff format

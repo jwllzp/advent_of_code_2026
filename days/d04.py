@@ -1,9 +1,9 @@
 # https://adventofcode.com/2026/day/4
-from enum import unique
 import re
+from enum import unique
+from itertools import combinations_with_replacement, cycle, permutations
 
 from days.runner import run
-from itertools import cycle, combinations_with_replacement, permutations
 
 
 def parse(

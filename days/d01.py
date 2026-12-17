@@ -2,6 +2,7 @@
 
 from collections import Counter
 from math import prod
+
 from days.runner import run
 
 

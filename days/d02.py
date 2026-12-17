@@ -1,8 +1,9 @@
 # https://adventofcode.com/2026/day/2
 
 from collections import Counter
-from days.runner import run
 from itertools import cycle
+
+from days.runner import run
 
 
 def parse(
