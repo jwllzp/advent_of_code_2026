@@ -43,7 +43,8 @@ class Microwave:
             if self.display == "0":
                 self.display = number
             else:
-                self.display += number
+                if len(new := self.display + number) <= 4:
+                    self.display = new
 
         return single_digit
 
@@ -52,7 +53,8 @@ class Microwave:
         number: str,
     ):
         def multiply():
-            self.display = str(int(self.display) * int(number))
+            if len(new := str(int(self.display) * int(number))) <= 4:
+                self.display = new
 
         return multiply
 
@@ -61,7 +63,8 @@ class Microwave:
         number: str,
     ):
         def divide():
-            self.display = str(int(self.display) // int(number))
+            if len(new := str(int(self.display) // int(number))) <= 4:
+                self.display = new
 
         return divide
 
@@ -80,7 +83,8 @@ class Microwave:
         self,
     ):
         def octify():
-            self.display = oct(int(self.display))[2:]
+            if len(new := oct(int(self.display))[2:]) <= 4:
+                self.display = new
 
         return octify
 
@@ -150,7 +154,9 @@ def part1(
 def part2(
     text: str,
 ) -> int:
-    raise NotImplementedError
+    microwave = Microwave(text)
+    microwave.find_numbers(9)
+    return sum(microwave.numbers.keys())
 
 
 if __name__ == "__main__":
