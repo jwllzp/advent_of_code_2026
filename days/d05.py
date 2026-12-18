@@ -1,6 +1,7 @@
 # https://adventofcode.com/2026/day/5
 
 
+from collections import deque
 import re
 from itertools import combinations_with_replacement, permutations
 
@@ -123,7 +124,7 @@ class Microwave:
     ):
         self.display = "0"
 
-    def find_numbers(
+    def find_numbers1(
         self,
         max_pushes: int,
     ):
@@ -136,6 +137,28 @@ class Microwave:
                         self.numbers[value] = buttons_perm
                     self.reset_display()
 
+    def find_numbers2(
+        self,
+    ):
+        queue = deque([self.display])
+        seen = set()
+        nodes = {"0"}
+        while queue:
+            node = queue.popleft()
+            for button in self.buttons:
+                self.display = node
+
+                if (node, button) in seen:
+                    continue
+                seen.add((node, button))
+
+                self.push_button(button)
+
+                if self.display not in nodes:
+                    queue.append(self.display)
+                nodes.add(self.display)
+
+        return {int(i) for i in nodes}
 
 def parse(
     text: str,
@@ -147,7 +170,7 @@ def part1(
     text: str,
 ) -> int:
     microwave = Microwave(text)
-    microwave.find_numbers(3)
+    microwave.find_numbers1(3)
     return sum(microwave.numbers.keys())
 
 
@@ -155,8 +178,7 @@ def part2(
     text: str,
 ) -> int:
     microwave = Microwave(text)
-    microwave.find_numbers(9)
-    return sum(microwave.numbers.keys())
+    return sum(microwave.find_numbers2())
 
 
 if __name__ == "__main__":
