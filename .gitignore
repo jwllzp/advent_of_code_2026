@@ -221,7 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Advent of Code puzzle inputs (not to be redistributed)
-inputs/*
-!inputs/.gitkeep
