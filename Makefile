@@ -15,9 +15,9 @@ help:
 test:
 ifdef DAY
 ifdef PART
-	uv run pytest tests/test_$(D).py -k part$(PART) -v
+	uv run pytest tests/test_$(D).py -k part$(PART) -v -s
 else
-	uv run pytest tests/test_$(D).py -v
+	uv run pytest tests/test_$(D).py -v -s
 endif
 else
 	uv run pytest
